@@ -6,6 +6,10 @@ This script uploads local files to wiki, each one with provided description. Arg
 --dir: path of directory where files are located.
 --method: upload method, can be "PWB" or "API" (case insensitive, default "API").
 --pwb: path of pwb.py (optional, pass it only if needed).
+--redirects: "skip" to skip pages that already exist as redirects, "overwrite" to
+delete them and upload files (default "skip").
+--existing: "skip" to skip pages that already exist as actual files, "overwrite"
+to overwrite them (default "skip").
 --summary: message to show as upload summary (optional).
 
 Here is sample content of JSON input file; it is the output of scripts such as
@@ -100,16 +104,26 @@ def main():
     parser.add_argument("--dir", default="")
     parser.add_argument("--method", default="API")
     parser.add_argument("--pwb", default="")
-    parser.add_argument("--summary", default="Bot: uploading Pokémon images")  # fmt: skip
+    parser.add_argument("--redirects", default="skip")
+    parser.add_argument("--existing", default="skip")
+    parser.add_argument("--summary", default="Bot: uploading images")
     args = parser.parse_args()
     # check arguments
     if not os.path.isfile(args.file):
-        sys.exit(f'Error: input file "{args.file}" not found!')
+        sys.exit(f'Error: cannot find input file "{args.file}"')
     if not os.path.isdir(args.dir):
-        sys.exit(f'Error: directory "{args.dir}" not found!')
+        sys.exit(f'Error: cannot find directory "{args.dir}"')
     upload_method = args.method.strip().lower()
     if upload_method not in ["pwb", "api"]:
-        sys.exit(f'Error: upload method "{upload_method}" not recognized!')
+        sys.exit(f'Error: upload method "{args.method}" not recognized!')
+    redirects_action = args.redirects.strip().lower()
+    if redirects_action not in ["skip", "overwrite"]:
+        sys.exit(f'Error: redirects action "{args.redirects}" not recognized!')
+    overwrite_redirects = redirects_action == "overwrite"
+    existing_action = args.existing.strip().lower()
+    if existing_action not in ["skip", "overwrite"]:
+        sys.exit(f'Error: existing files action "{args.existing}" not recognized!')
+    overwrite_existing = existing_action == "overwrite"
     # read input file and setup other stuff
     with open(args.file, "r") as file:
         uploads = json.load(file)
@@ -119,6 +133,9 @@ def main():
         pwb_script = args.pwb or find_pwb()
     # process all items
     for upload in uploads:
+        if not upload.get("file", None) or not upload.get("desc", None):
+            print(f"Skipping item because of missing/empty field(s): {upload}")
+            continue
         file_name = upload["file"]
         file_path = os.path.join(files_dir, file_name)
         file_desc = upload["desc"]
@@ -126,14 +143,22 @@ def main():
         if not os.path.isfile(file_path):
             print(f"Warning: skipping not found file {file_path}")
             continue
-        # check if file already exists on site and is not a redirect
+        # check if file already exists on site and if it is a redirect
         page = pywikibot.Page(site, f"File:{file_name}")
         if page.exists():
             if page.text.startswith("#RINVIA") or page.text.startswith("#REDIRECT"):  # fmt: skip
-                page.delete("Bot: deleting redirect to upload actual image")
+                if overwrite_redirects:
+                    print(f"Bot: deleting redirect to upload actual image: {file_name} > {page.text}")  # fmt: skip
+                    page.delete(f"Bot: deleting redirect to upload actual image")
+                else:
+                    print(f"Skipping existing redirect {file_name}")
+                    continue
             else:
-                print(f"Skipping {file_name} since it already exists and is not a redirect")  # fmt: skip
-                continue
+                if overwrite_existing:
+                    print(f"Overwriting existing file {file_name}")
+                else:
+                    print(f"Skipping existing file {file_name}")
+                    continue
         # upload file using specified method
         if upload_method == "pwb":
             upload_pwb(file_path, file_desc, args.summary, pwb_script)

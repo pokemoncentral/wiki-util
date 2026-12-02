@@ -1,7 +1,8 @@
 import pywikibot, argparse, sys, os.path, json
 
 """
-This script updates files on wiki, overwriting their descriptions. Arguments:
+This script updates files on wiki, overwriting their descriptions; redirects are
+always skipped. Arguments:
 --file: JSON file with list of files to update, see below for a sample.
 --summary: message to show as edit summary (optional).
 
@@ -39,19 +40,22 @@ def main():
     # parse arguments
     parser = argparse.ArgumentParser()
     parser.add_argument("--file", default="")
-    parser.add_argument("--summary", default="Bot: updating licenses and categories of Pokémon images")  # fmt: skip
+    parser.add_argument("--summary", default="Bot: updating files")
     args = parser.parse_args()
     # check arguments
     if not os.path.isfile(args.file):
-        sys.exit(f'Error: input file "{args.file}" not found!')
+        sys.exit(f'Error: cannot find input file "{args.file}"')
     # read input file and setup other stuff
     with open(args.file, "r") as file:
-        uploads = json.load(file)
+        updates = json.load(file)
     site = pywikibot.Site()
     # update all files on wiki
-    for upload in uploads:
-        file_name = upload["file"]
-        file_desc = upload["desc"]
+    for update in updates:
+        if not update.get("file", None) or not update.get("desc", None):
+            print(f"Skipping item because of missing/empty field(s): {update}")
+            continue
+        file_name = update["file"]
+        file_desc = update["desc"]
         # check if file exists on site and is not a redirect
         file_page = pywikibot.Page(site, f"File:{file_name}")
         skip = check_wiki_file(file_page)
