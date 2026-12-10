@@ -16,7 +16,7 @@ Artwork names for single Pokémon are built as follows:
 - "Artwork" prefix.
 - Number of Pokédex, with leading zeros and form abbreviation if applicable, immediately
 after prefix (i.e. they are not separated by a space).
-- If Pokémomn is shiny, "cromatico" is added.
+- If Pokémon is shiny, "cromatico" is added.
 - If displayed Pokémon are all forms of same species, "tutte le forme" is added.
 - Source, as name or abbreviation (see keys in pkimgs/pokepages-utils/artsources.json).
 - If multiple artwork of same Pokémon from same source are available, a number is

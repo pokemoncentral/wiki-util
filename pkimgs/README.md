@@ -1,7 +1,7 @@
 Here are various utilities for [Pokémon images subpages](https://wiki.pokemoncentral.it/Categoria:Sottopagine_immagini_Pok%C3%A9mon).
 
 ## Configuration
-Run `create_symlinks.sh` script in this directory to create symlinks of these files in Pywikibot directory (whic is imported from `config.sh` file in `bash` folder).
+Run `create_symlinks.sh` script in this directory to create symlinks of these files in Pywikibot directory (which is imported from `config.sh` file in `bash` folder).
 
 ## Scripts
 Each script has a documentation, here is a recap.
@@ -11,7 +11,7 @@ This script downloads various data from wiki, main arguments are the following (
 - `catlist` is used to retrieve all images contained in a category (recursively) and save them in a text file; value can be the name of a category or `all`, in this case all categories are updated. It takes some minutes, so it is advisable to do this only when needed. Files are saved in `<Pywikibot directory>/data/pokepages-catlists` as `<category name>.txt`, with colon replaced by semicolon.
 - `pokelist` reads all category files and retrieves all images of a certain Pokémon, searching for its name or Pokédex number; do note that some of them won't be found because of their name containing something different from Pokémon names (for example images containing the name of a legendary duo or trio). Value can be a Dex number, a list of Dex numbers separated by comma, or `all`, in this case all Pokémon are evaluated. Files are saved in `<Pywikibot directory>/data/pokepages-pokelists` with name `<ndex>.txt`.
 - `pokerank` counts how many images are available for each Pokémon: when the value is a Dex number counts images for that Pokémon, when it is `all` a ranking is created to see who has the highest number of images. Not useful actually, but funny :)
-- `download` downloads wikicode of pages, value works as `pokelist` and pages are saved in `<Pywikibot directory>/data/pokepages-downloaded` with name `<ndex>.txt`. This can take some time if all subpages are retrieved.
+- `download` downloads wikicode of pages, value works as `pokelist` and pages are saved in `<Pywikibot directory>/data/pokepages-downloaded` with name `<ndex>.txt`. This takes some time if all subpages are retrieved.
 
 Command needed to do everything:
 ```
@@ -66,7 +66,7 @@ This script creates needed redirects for game sprites/models whose name follows 
 These files contain particular cases, with ad-hoc wikicode that will be read and imported directly.
 
 ### pokepages-utils
-Each file contains one entry per line; files that list Pokémon (e.g. `femaleonly.txt`) contain their Pokédex numbers, not their names.
+Each txt file contains one entry per line; files that list Pokémon (e.g. `singleMS.txt`) contain their Pokédex numbers, not their names.
 - `abbr-pairs.txt` maps Bulbapedia and PCWiki abbrs for alternative forms.
 - `artsources.json` lists abbreviations of sources for artworks.
 - `categories-names.json` contains data of some categories with Pokémon images, is used by `pkimgs-compare-wikis.py`.
@@ -75,6 +75,7 @@ Each file contains one entry per line; files that list Pokémon (e.g. `femaleonl
 - `pokeartwork-redirects.json` contains useful data to manage redirects for Pokémon artworks, is used by `pokeartwork-redirects.py`.
 - `redirect_ranger.txt` lists redirects for Pokémon Ranger sprites.
 - `singleMS.txt` lists Pokémon that have the same mini sprite for base form and all alternative forms.
+- `sprelli-data.json` contains data used by `sprelli.py`.
 
 ### extra.txt
 This file lists images that exist only as redirect but are needed because automatic creation/update of pages leads to mistakes, for example:

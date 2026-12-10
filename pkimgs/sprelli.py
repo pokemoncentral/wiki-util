@@ -253,7 +253,7 @@ have no Pokédex number, use 0000.
 """  # fmt: on
 def get_data_tcgpocket(img):
     type = "icone"
-    if re.fullmatch(r"GCCPEvoIcon\d{4}\w*\.\w+", img):
+    if re.fullmatch(r"^GCCPEvoIcon(\d{4}\w*)\.\w+$", img):
         ndex = re.sub(r"^GCCPEvoIcon(\d{4}\w*)\.\w+$", r"\1", img)
     else:
         ndex = "0000"
