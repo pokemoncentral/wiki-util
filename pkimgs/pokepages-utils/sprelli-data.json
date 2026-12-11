@@ -173,11 +173,11 @@
                 "^MastersEX": "modelli"
             },
             "ndex-pattern-group": {
-                "^[A-z]+(\\d{4}\\w*)[ \\.\\-].+$": 1
+                "^[A-z]+(\\d{4}([A-Z]\\w*)?)f?[ \\.\\-].+$": 1
             },
             "game": "Pokémon Masters EX",
             "shiny-pattern-flag": "sh\\d{4}",
-            "female-pattern-flag": "(\\d{4}f$| f\\b)"
+            "female-pattern-flag": "(\\d{4}f\\b| f\\b)"
         },
         "sleep": {
             "type-pattern-value": {
