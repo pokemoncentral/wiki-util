@@ -42,6 +42,18 @@ def get_img_data(img, fields, game_data):
     return img_data
 
 
+# get existing credits from page, or empty string if missing
+def get_existing_credits(page_text):
+    if "{{credits|" in page_text.lower():
+        file_page_wikicode = mwparserfromhell.parse(page_text)
+        credits_template = file_page_wikicode.filter_templates()[0]
+        existing_credits = credits_template.get("credits").value
+        existing_credits = str(existing_credits).replace("{{Credits|", "{{credits|")
+    else:
+        existing_credits = ""
+    return existing_credits
+
+
 # check if all mandatory fields have a value, in that case build {{sprello|...}}
 def build_img_template(img_data, mandatory_fields, credits, img):
     if any(not img_data[field] for field in mandatory_fields):
@@ -52,26 +64,10 @@ def build_img_template(img_data, mandatory_fields, credits, img):
         for field, value in img_data.items():
             if value:
                 img_template += f"|{field}={value}"
+        if credits:
+            img_template += f"|credits={credits}"
         img_template += "}}"
     return img_template
-
-
-# get existing credits from page, or None if missing
-def get_existing_credits(page_text):
-    if "{{credits|" in page_text.lower():
-        file_page_wikicode = mwparserfromhell.parse(page_text)
-        credits_template = file_page_wikicode.filter_templates()[0]
-        existing_credits = credits_template.get("credits").value
-        existing_credits = str(existing_credits).replace("{{Credits|", "{{credits|")
-    else:
-        existing_credits = None
-    return existing_credits
-
-
-#
-def check_existing_credits(page_text):
-    existing_credits = ""
-    return existing_credits
 
 
 # main function
@@ -108,20 +104,26 @@ def main():
     if not os.path.isdir(os.path.dirname(args.output)):
         os.mkdir(os.path.dirname(args.output))
     output_data = []
-    # if a directory is specified, get all files inside it
+    # if a directory is specified, get all files inside it; credits may be
+    # provided via input argument
     if args.dir:
         imgs = sorted(os.listdir(args.dir))
-        credits = args.credits
-    # if a category is specified, process all its images
+        input_pairs = [[img, args.credits] for img in imgs]
+    # if a category is specified, process all its images; existing credits are
+    # kept, unless input argument is provided, in that case they are overridden
     elif args.cat:
         cat = pywikibot.Category(site, f"Categoria:{args.cat}")
         pages = pagegenerators.CategorizedPageGenerator(cat, recurse=True)
-        imgs = [page.title().replace("File:", "") for page in pages]
-        # TODO: handle credits for existing files
-        # existing_credits = check_existing_credits(page.text)
-        credits = ""
+        input_pairs = []
+        for page in pages:
+            img = page.title().replace("File:", "")
+            if args.credits:
+                page_credits = args.credits
+            else:
+                page_credits = get_existing_credits(page.text)
+            input_pairs.append([img, page_credits])
     # process all images
-    for img in imgs:
+    for img, credits in input_pairs:
         img_data = get_img_data(img, fields, game_data)
         img_template = build_img_template(img_data, mandatory_fields, credits, img)
         output_data.append({"file": img, "desc": img_template})

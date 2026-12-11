@@ -29,7 +29,8 @@
             "^Icon": "mugshot",
             "^Spr(verde|rb|gia|or|ar|cr|oac|rz|rfvf|sme)d?(sh)?(jp)?\\d{4}": "sprite",
             "^Spr(dp|pt|hgss|nb|nb2)[mf]d?(sh)?(jp)?\\d{4}": "sprite",
-            "^Spr(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?(sh)?(jp)?\\d{4}": "modelli"
+            "^Spr(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?(sh)?(jp)?\\d{4}": "modelli",
+            "^Sprdex(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?(sh)?(jp)?\\d{4}": "sprite"
         },
         "ndex-pattern-group": {
             "^\\w+(\\d{4}\\w*)\\.\\w+$": 1
@@ -54,8 +55,10 @@
             "^Sprxy[mf]d?(sh)?(jp)?\\d{4}": "Pokémon X e Y",
             "^Sprroza[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Rubino Omega e Zaffiro Alpha",
             "^Sprsl[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Sole e Luna",
+            "^Sprdexsl[mf]d?(sh)?(jp)?\\d{4}": "Pokédex Pokémon Sole e Luna",
             "^Sprusul[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Ultrasole e Ultraluna",
-            "^Sprlgpe[mf]d?(sh)?(jp)?\\d{4}": "Pokémon ",
+            "^Sprdexusul[mf]d?(sh)?(jp)?\\d{4}": "Pokédex Pokémon Ultrasole e Ultraluna",
+            "^Sprlgpe[mf]d?(sh)?(jp)?\\d{4}": "Pokémon: Let's Go, Pikachu! e Let's Go, Eevee!",
             "^Sprspsc[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Spada e Scudo",
             "^Sprdlps[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Diamante Lucente e Perla Splendente",
             "^(Spr|Icon)lpa[mf]d?(sh)?(jp)?\\d{4}": "Leggende Pokémon: Arceus",
@@ -63,18 +66,13 @@
             "^(Spr|Icon)lpza[mf]d?(sh)?(jp)?\\d{4}": "Leggende Pokémon: Z-A",
             "^Sprvo[mf]d?(sh)?(jp)?\\d{4}": "Pokémon Vento e Onda"
         },
-        "gameabbr-pattern-value": {
-            "^Spr(verde|rb|gia|or|ar|cr|oac|rz|rfvf|sme)d?(sh)?(jp)?\\d{4}": 2,
-            "^Spr(dp|pt|hgss|nb|nb2)[mf]d?(sh)?(jp)?\\d{4}": 2,
-            "^(Spr|Icon)(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?(sh)?(jp)?\\d{4}": 2
-        },
         "ani-pattern-value": {
-            "^Icon": "",
+            "^(Icon|Sprdex)": "",
             ".+\\.gif$": "yes",
             ".*": "no"
         },
         "back-pattern-value": {
-            "^Icon": "",
+            "^(Icon|Sprdex)": "",
             "^Spr(verde|rb|gia|or|ar|cr|oac|rz|rfvf|sme)d(sh)?(jp)?\\d{4}": "yes",
             "^Spr(dp|pt|hgss|nb|nb2)[mf]d(sh)?(jp)?\\d{4}": "yes",
             "^Spr(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d(sh)?(jp)?\\d{4}": "yes",
@@ -83,12 +81,12 @@
         "shiny-pattern-value": {
             "^Spr(verde|rb|gia|or|ar|cr|oac|rz|rfvf|sme)d?sh(jp)?\\d{4}": "yes",
             "^Spr(dp|pt|hgss|nb|nb2)[mf]d?sh(jp)?\\d{4}": "yes",
-            "^(Spr|Icon)(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?sh(jp)?\\d{4}": "yes",
+            "^(Spr|Icon)(dex)?(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)[mf]d?sh(jp)?\\d{4}": "yes",
             ".*": "no"
         },
         "female-pattern-value": {
             "^Spr(dp|pt|hgss|nb|nb2)fd?(sh)?(jp)?\\d{4}": "yes",
-            "^(Spr|Icon)(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)fd?(sh)?(jp)?\\d{4}": "yes",
+            "^(Spr|Icon)(dex)?(xy|roza|sl|usul|lgpe|spsc|dlps|lpa|sv|lpza|vo)fd?(sh)?(jp)?\\d{4}": "yes",
             ".*": "no"
         },
         "jap-pattern-value": {
